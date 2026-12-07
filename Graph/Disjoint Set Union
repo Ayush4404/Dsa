@@ -24,18 +24,20 @@ class DisjointSetUnion{
         return find(par[x]);
     }
     void unionByRank(int a,int b){
-        if(par[a]==par[b]){
+        int parA=find(a);
+        int parB=find(b);
+        if(par[parA]==par[parB]){
             return;
         }
-        if(rank[a]==rank[b]){
-            par[b]=par[a];
-            rank[a]++;
+        if(rank[parA]==rank[parB]){
+            par[parB]=parA;
+            rank[parA]++;
         }
-        else if(rank[a]>rank[b]){
-            par[b]=par[a];
+        else if(rank[parA]>rank[parB]){
+            par[parB]=parA;
         }
         else{
-            par[a]=par[b];
+            par[parA]=parB;
         }
     }
 };
