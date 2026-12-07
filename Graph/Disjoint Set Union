@@ -64,3 +64,4 @@ int main() {
     dsu.getInfo();
     return 0;
 }
+time comp of fun is O(1);
