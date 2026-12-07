@@ -21,7 +21,7 @@ class DisjointSetUnion{
         if(par[x]==x){
             return x;
         }
-        return find(par[x]);
+        return par[x]=find(par[x]);//path optiization
     }
     void unionByRank(int a,int b){
         int parA=find(a);
@@ -40,6 +40,16 @@ class DisjointSetUnion{
             par[parA]=parB;
         }
     }
+    void getInfo(){
+        for(int i=0;i<n;i++){
+            cout<<par[i]<<" ";
+        }
+        cout<<endl;
+        for(int i=0;i<n;i++){
+            cout<<rank[i]<<" ";
+        }
+        cout<<endl;
+    }
 };
 
 int main() {
@@ -51,5 +61,6 @@ int main() {
     dsu.unionByRank(0,3);
     cout<<dsu.find(2)<<endl;
     dsu.unionByRank(0,4);
+    dsu.getInfo();
     return 0;
 }
