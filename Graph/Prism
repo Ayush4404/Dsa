@@ -1,0 +1,62 @@
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+#include<list>
+#include<vector>
+#include<queue>
+#include <iostream>
+using namespace std;
+
+class Edge{
+    public:
+    int v;
+    int wt;
+
+    Edge(int v,int wt){
+        this->v=v;
+        this->wt=wt;
+    }
+};
+int prism(int src,vector<vector<Edge>>&g,int V){
+    vector<bool>isMst(V,false);
+    priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>>pq;
+    pq.push({0,src});
+    //isMst[src]=true;
+    int minCost=0;
+    while(pq.size()>0){
+        int wt=pq.top().first;
+        int u=pq.top().second;
+        pq.pop();
+        if(!isMst[u]){
+            isMst[u]=true;
+            minCost+=wt;
+            for(Edge e:g[u]){
+                if(!isMst[e.v]){
+                    pq.push({e.wt,e.v});
+                }
+                
+            }
+        }
+    }
+    return minCost;
+    
+}
+int main() {
+    int V=4;
+    vector<vector<Edge>>g(V);
+    g[0].push_back(Edge{1,10});
+    g[1].push_back(Edge{0,10});
+
+    g[1].push_back(Edge{3,40});
+    g[3].push_back(Edge{1,40});
+
+    g[0].push_back(Edge{2,15});
+    g[2].push_back(Edge{0,15});
+
+    g[0].push_back(Edge{3,30});
+    g[3].push_back(Edge{0,30});
+
+    g[3].push_back(Edge{2,50});
+    g[2].push_back(Edge{3,50});
+    cout<<prism(0,g,V)<<endl;
+    return 0;
+}
