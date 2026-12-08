@@ -1,0 +1,31 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n;
+      Scanner sc= new Scanner(System.in);
+      System.out.println("Enter the size of the array");
+      n=sc.nextInt();
+      int[]arr=new int[n];
+      System.out.println("Enter the elements of the array");
+      for(int i=0;i<n;i++){
+        arr[i]=sc.nextInt();
+      }
+      HashMap<Integer,Integer>mp=new HashMap<>();
+      for(int i=0;i<n;i++){
+        mp.put(arr[i],mp.getOrDefault(arr[i],0)+1);
+      }
+      int min=Integer.MAX_VALUE;
+      boolean found=false;
+      for(int i=0;i<n;i++){
+        if(mp.get(arr[i])==1 &&(!found || arr[i]<min)){
+          min=arr[i];
+          found=true;
+        }
+      }
+     if(!found){
+      System.out.println("No such element exits");
+     }
+     System.out.println(min);
+    }
+}
