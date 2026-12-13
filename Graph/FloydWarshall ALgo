@@ -1,0 +1,67 @@
+#include<stack>
+#include<vector>
+#include <iostream>
+using namespace std;
+class Graph{
+    public:
+    int V;
+    vector<vector<pair<int,int>>>adj;
+    Graph(int V){
+        this->V=V;
+        adj.resize(V);
+    }
+    void addEdge(int u,int v,int wt){
+        adj[u].push_back({v,wt});
+    }
+    void floydWarshall(){
+        int INF=1e9;//1 billion value;
+        vector<vector<int>>dis(V,vector<int>(V,INF));
+        for(int i=0;i<V;i++){
+            dis[i][i]=0;
+        }
+        for(int u=0;u<V;u++){
+            for(auto edge:adj[u]){
+                int v=edge.first;
+                int wt=edge.second;
+                dis[u][v]=wt;
+            }
+        }
+        //core logic
+        for(int k=0;k<V;k++){
+            for(int i=0;i<V;i++){
+                for(int j=0;j<V;j++){
+                    dis[i][j]=min(dis[i][j],dis[i][k]+dis[k][j]);
+                }
+            }
+        }
+        //print
+        for(int i=0;i<V;i++){
+                for(int j=0;j<V;j++){
+                    if(dis[i][j]==INF){
+                        cout<<"INF ";
+                    }
+                    else{
+                        cout<<dis[i][j]<<" ";
+                    }
+                }
+            cout<<endl;
+            }
+        
+    }
+
+};
+int main() {
+    Graph graph(4);
+    graph.addEdge(0,1,4);
+    graph.addEdge(0,2,11);
+    graph.addEdge(1,2,2);
+    graph.addEdge(2,3,3);
+    graph.addEdge(1,3,8);
+    graph.floydWarshall();
+    return 0;
+}
+
+0 4 6 9 
+INF 0 2 5 
+INF INF 0 3 
+INF INF INF 0 
