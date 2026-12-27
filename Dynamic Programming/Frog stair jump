@@ -1,0 +1,22 @@
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+
+#include <iostream>
+#include<vector>
+
+using namespace std;
+int minCost(vector<int>&heights){
+    vector<int>dp(heights.size());
+    dp[0]=0;
+    dp[1]=abs(heights[1]-heights[0]);
+    for(int i=2;i<=heights.size();i++){
+        dp[i]=min(dp[i-1]+abs(heights[i]-heights[i-1]),dp[i-2]+abs(heights[i]-heights[i-2]));
+    }
+    return dp[heights.size()-1];
+}
+int main() {
+    int n=5;
+    vector<int>heights={30,20,50,10,40};
+    cout<<"min cost for frog to jump is: "<<minCost(heights)<<endl;
+    return 0;
+}
